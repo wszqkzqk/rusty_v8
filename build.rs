@@ -365,6 +365,10 @@ fn build_v8(is_asan: bool) {
       maybe_install_sysroot("amd64");
     }
   }
+  if target_arch == "loongarch64" {
+    gn_args.push(r#"target_cpu="loong64""#.to_string());
+    gn_args.push(r#"v8_target_cpu="loong64""#.to_string());
+  }
   if target_arch == "arm" {
     gn_args.push(r#"target_cpu="arm""#.to_string());
     gn_args.push(r#"v8_target_cpu="arm""#.to_string());
